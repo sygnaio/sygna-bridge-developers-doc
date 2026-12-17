@@ -7,6 +7,9 @@ on:
       - test
       - dev
 
+permissions:
+  contents: read
+
 jobs:
   build:
 
@@ -40,8 +43,10 @@ jobs:
           echo "Invalid branch"
           exit 1
         fi
-    - uses: actions/checkout@v3
-    - uses: readmeio/rdme@v8
+    - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+      with:
+        persist-credentials: false
+    - uses: readmeio/rdme@51a80867c45de15e2b41af0c4bd5bbc61b932804 # v8
       with:
         repo-token: '${{ secrets.GITHUB_TOKEN }}' # DON'T MODIFY--Allows us to get the contents of your spec file
         rdme: openapi bridge-api.json --key=${{ secrets.READ_ME_API_KEY }} --id=${{ steps.get_env.outputs.readme_api_id }}
